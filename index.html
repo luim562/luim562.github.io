@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Luis Mendez - IT Support Specialist</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            line-height: 1.6;
+            color: #334155;
+            background: linear-gradient(135deg, #f8fafc 0%, #e0f2fe 100%);
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header */
+        header {
+            background: white;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+            border-bottom: 1px solid #e2e8f0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 0;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #1e293b;
+        }
+
+        nav {
+            display: flex;
+            gap: 2rem;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #64748b;
+            font-weight: 500;
+            padding: 0.5rem 1rem;
+            border-radius: 0.5rem;
+            transition: all 0.3s ease;
+        }
+
+        nav a:hover {
+            background: #f1f5f9;
+            color: #1e293b;
+        }
+
+        /* Hero Section */
+        .hero {
+            text-align: center;
+            padding: 5rem 0;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            font-weight: bold;
+            color: #1e293b;
+            margin-bottom: 1rem;
+        }
+
+        .hero p {
+            font-size: 1.25rem;
+            color: #64748b;
+            margin-bottom: 2rem;
+        }
+
+        .contact-info {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            flex-wrap: wrap;
+            color: #64748b;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        /* Main Content */
+        .main-content {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 2rem;
+            padding-bottom: 5rem;
+        }
+
+        .card {
+            background: white;
+            border-radius: 1rem;
+            padding: 2rem;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+            margin-bottom: 2rem;
+        }
+
+        .card h2 {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #1e293b;
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .card h3 {
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: #1e293b;
+            margin-bottom: 0.5rem;
+        }
+
+        .card-subtitle {
+            color: #64748b;
+            margin-bottom: 1.5rem;
+        }
+
+        /* Skills Grid */
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+        }
+
+        .skill-item {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 1rem;
+            background: #f8fafc;
+            border-radius: 0.5rem;
+            font-weight: 500;
+        }
+
+        .skill-icon {
+            width: 20px;
+            height: 20px;
+            background: #3b82f6;
+            border-radius: 4px;
+            flex-shrink: 0;
+        }
+
+        /* Projects */
+        .project {
+            border-left: 4px solid #3b82f6;
+            padding-left: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .project h4 {
+            font-weight: 600;
+            color: #1e293b;
+            margin-bottom: 0.5rem;
+        }
+
+        .project p {
+            color: #64748b;
+            margin-bottom: 0.5rem;
+        }
+
+        .tech-tags {
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+        }
+
+        .tech-tag {
+            background: #e2e8f0;
+            color: #475569;
+            padding: 0.25rem 0.75rem;
+            border-radius: 1rem;
+            font-size: 0.875rem;
+            font-weight: 500;
+        }
+
+        /* Education & Studies */
+        .education-item {
+            margin-bottom: 1.5rem;
+        }
+
+        .education-item h4 {
+            font-weight: 600;
+            color: #1e293b;
+        }
+
+        .education-item .institution {
+            color: #64748b;
+            font-size: 0.875rem;
+        }
+
+        .education-item .status {
+            color: #64748b;
+            font-size: 0.875rem;
+        }
+
+        .study-list {
+            list-style: none;
+        }
+
+        .study-list li {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            margin-bottom: 0.5rem;
+            color: #64748b;
+            font-size: 0.875rem;
+        }
+
+        .study-list li::before {
+            content: '';
+            width: 8px;
+            height: 8px;
+            background: #3b82f6;
+            border-radius: 50%;
+            flex-shrink: 0;
+        }
+
+        /* CTA Card */
+        .cta-card {
+            background: linear-gradient(135deg, #dbeafe 0%, #bfdbfe 100%);
+            border: 1px solid #93c5fd;
+            text-align: center;
+        }
+
+        .cta-button {
+            background: #1e293b;
+            color: white;
+            padding: 0.75rem 2rem;
+            border: none;
+            border-radius: 0.5rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .cta-button:hover {
+            background: #334155;
+        }
+
+        /* Footer */
+        footer {
+            background: #1e293b;
+            color: white;
+            text-align: center;
+            padding: 2rem 0;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .main-content {
+                grid-template-columns: 1fr;
+            }
+            
+            .hero h1 {
+                font-size: 2rem;
+            }
+            
+            .contact-info {
+                flex-direction: column;
+                gap: 1rem;
+            }
+            
+            nav {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">Luis Mendez</div>
+                <nav>
+                    <a href="#about">About</a>
+                    <a href="#experience">Experience</a>
+                    <a href="#education">Education</a>
+                    <a href="#projects">Projects</a>
+                    <a href="#contact">Contact</a>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <h1>IT Support Specialist</h1>
+            <p>Work smarter and be more productive.</p>
+            <div class="contact-info">
+                <div class="contact-item">
+                    <span>📍</span>
+                    <span>Katy, Texas</span>
+                </div>
+                <div class="contact-item">
+                    <span>📞</span>
+                    <span>(562) 457-8383</span>
+                </div>
+                <div class="contact-item">
+                    <span>✉️</span>
+                    <span>luim562@icloud.com</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <div class="container">
+        <div class="main-content">
+            <!-- Left Column -->
+            <div>
+                <!-- About Section -->
+                <div class="card" id="about">
+                    <h2>💻 About Me</h2>
+                    <p>My support mechanism is study, build a computer, watch training videos, doing practice tests, and setting up a lab to do projects on what I have learned. I can write code with the help of AI and have successfully completed various technology projects including video games and websites.</p>
+                </div>
+
+                <!-- Skills Section -->
+                <div class="card">
+                    <h2>🛠️ Technical Skills</h2>
+                    <p class="card-subtitle">Areas of expertise and ongoing development</p>
+                    <div class="skills-grid">
+                        <div class="skill-item">
+                            <div class="skill-icon"></div>
+                            <span>Application & Database Concepts</span>
+                        </div>
+                        <div class="skill-item">
+                            <div class="skill-icon"></div>
+                            <span>PC Hardware & Software</span>
+                        </div>
+                        <div class="skill-item">
+                            <div class="skill-icon"></div>
+                            <span>Networking</span>
+                        </div>
+                        <div class="skill-item">
+                            <div class="skill-icon"></div>
+                            <span>Server Administration</span>
+                        </div>
+                        <div class="skill-item">
+                            <div class="skill-icon"></div>
+                            <span>Security Concepts</span>
+                        </div>
+                        <div class="skill-item">
+                            <div class="skill-icon"></div>
+                            <span>Cloud Computing</span>
+                        </div>
+                        <div class="skill-item">
+                            <div class="skill-icon"></div>
+                            <span>Azure & AWS</span>
+                        </div>
+                        <div class="skill-item">
+                            <div class="skill-icon"></div>
+                            <span>Python Programming</span>
+                        </div>
+                        <div class="skill-item">
+                            <div class="skill-icon"></div>
+                            <span>Linux Foundations</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Projects Section -->
+                <div class="card" id="projects">
+                    <h2>🚀 Projects</h2>
+                    <p class="card-subtitle">Recent work and accomplishments</p>
+                    
+                    <div class="project">
+                        <h4>AI-Powered Video Game</h4>
+                        <p>Completed a fully functional video game using AI assistance that works great.</p>
+                        <div class="tech-tags">
+                            <span class="tech-tag">AI</span>
+                            <span class="tech-tag">Game Development</span>
+                        </div>
+                    </div>
+
+                    <div class="project">
+                        <h4>Learning Guide Website</h4>
+                        <p>Developed a comprehensive website using AI as a guide for learning.</p>
+                        <div class="tech-tags">
+                            <span class="tech-tag">Web Development</span>
+                            <span class="tech-tag">AI</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Column -->
+            <div>
+                <!-- Education -->
+                <div class="card" id="education">
+                    <h2>🎓 Education</h2>
+                    
+                    <div class="education-item">
+                        <h4>IT Support Specialist</h4>
+                        <div class="institution">Miller-Motte Online Program</div>
+                        <div class="status">Graduate</div>
+                    </div>
+
+                    <div class="education-item">
+                        <h4>B.S. in Cloud Computing</h4>
+                        <div class="status">Currently Enrolled</div>
+                    </div>
+                </div>
+
+                <!-- Current Studies -->
+                <div class="card">
+                    <h2>📚 Current Studies</h2>
+                    <p class="card-subtitle">B.S. in Cloud Computing Curriculum</p>
+                    
+                    <ul class="study-list">
+                        <li>Azure Essentials</li>
+                        <li>Cloud Applications</li>
+                        <li>IT Project Management</li>
+                        <li>Scripting and Programming</li>
+                        <li>Organizational Dynamics</li>
+                        <li>Spreadsheets</li>
+                        <li>AWS Administrator</li>
+                        <li>Azure Administrator</li>
+                        <li>Introduction to Python</li>
+                        <li>Linux Foundations</li>
+                        <li>Network and Security</li>
+                        <li>Cloud Security</li>
+                    </ul>
+                </div>
+
+                <!-- Contact CTA -->
+                <div class="card cta-card" id="contact">
+                    <h3>Let's Connect</h3>
+                    <p>Ready to work smarter and be more productive together.</p>
+                    <a href="mailto:luim562@icloud.com" class="cta-button">
+                        ✉️ Get In Touch
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 Luis Mendez. All rights reserved.</p>
+        </div>
+    </footer>
+</body>
+</html>
+
